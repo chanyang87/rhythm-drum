@@ -1297,7 +1297,10 @@
     var song = SONGS[index];
 
     // 화면 먼저 켜야 크기를 잴 수 있음 (하단 정보를 보다가 시작한 경우 맨 위로)
+    var rootEl = document.documentElement;
+    rootEl.style.scrollBehavior = "auto";
     window.scrollTo(0, 0);
+    rootEl.style.scrollBehavior = "";
     showScreen("game");
     elCopyMsg.classList.remove("on");
     elCopyText.textContent = "";
